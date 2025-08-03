@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="temperaturestyle.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Temperature Converter</h1>
+    <input type="number" id="tempInput" placeholder="Enter temperature" />
+
+    <div class="unit-select">
+      <label><input type="radio" name="unit" value="C" checked /> Celsius</label>
+      <label><input type="radio" name="unit" value="F" /> Fahrenheit</label>
+      <label><input type="radio" name="unit" value="K" /> Kelvin</label>
+    </div>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="temperaturescript.js"></script>
+</body>
+</html>

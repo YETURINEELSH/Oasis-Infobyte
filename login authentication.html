@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JS Login Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f2f5;
+      padding: 50px;
+      text-align: center;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+    }
+    #securePage {
+      display: none;
+      margin-top: 30px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple JS Auth System</h1>
+
+  <div id="authForm">
+    <input type="text" id="username" placeholder="Username" required /><br />
+    <input type="password" id="password" placeholder="Password" required /><br />
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+    <p id="message" style="color: red;"></p>
+  </div>
+
+  <div id="securePage">
+    <h2>Welcome, <span id="welcomeUser"></span>! 🎉</h2>
+    <p>This is a protected page.</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Register new user
+    function register() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (!user || !pass) {
+        showMessage("Both fields required");
+        return;
+      }
+
+      if (localStorage.getItem(user)) {
+        showMessage("User already exists. Please login.");
+        return;
+      }
+
+      localStorage.setItem(user, pass);
+      showMessage("Registered successfully. Now login.");
+    }
+
+    // Login existing user
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      const storedPass = localStorage.getItem(user);
+
+      if (storedPass === pass) {
+        sessionStorage.setItem("loggedInUser", user);
+        showSecurePage(user);
+      } else {
+        showMessage("Invalid credentials");
+      }
+    }
+
+    // Show secure area
+    function showSecurePage(user) {
+      document.getElementById('authForm').classList.add("hidden");
+      document.getElementById('securePage').style.display = "block";
+      document.getElementById('welcomeUser').innerText = user;
+    }
+
+    // Show messages
+    function showMessage(msg) {
+      document.getElementById('message').innerText = msg;
+    }
+
+    // Logout
+    function logout() {
+      sessionStorage.removeItem("loggedInUser");
+      location.reload();
+    }
+
+    // Auto login if session exists
+    window.onload = function() {
+      const user = sessionStorage.getItem("loggedInUser");
+      if (user) {
+        showSecurePage(user);
+      }
+    };
+  </script>
+
+</body>
+</html>
